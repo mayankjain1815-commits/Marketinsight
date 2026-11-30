@@ -21,7 +21,7 @@ def get_stock_price(ticker: str):
 
     try:
         stock = yf.Ticker(ticker)
-        stock_price = stock.info['regularMarketPrice']
+        stock_price = (stock.info or {}).get('regularMarketPrice')
         end_time = time.time()
 
         if stock_price is None:
