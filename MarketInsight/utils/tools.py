@@ -433,7 +433,12 @@ def get_ticker(company_name: str):
         
         if response.status_code == 200:
             data = response.json()
-            ticker = data['quotes'][0]['symbol']
+            quotes = data.get('quotes') or []
+            if not quotes:
+                return f"No ticker found for {company_name}"
+            ticker = quotes[0].get('symbol')
+            if not ticker:
+                return f"No ticker found for {company_name}"
             end_time = time.time()
             logger.info(f"Retrieved Ticker of {company_name} in {end_time - start_time:.3f} seconds")
             return ticker
